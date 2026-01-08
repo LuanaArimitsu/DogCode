@@ -1,0 +1,139 @@
+﻿:root {
+    --primary-color: #0077b6;
+    --success-color: #2a9d8f;
+    --warning-color: #e76f51;
+    --danger-color: #e63946;
+    --dark-color: #2b2d42;
+    --secondary-color: #8d99ae;
+    --special-color: #f77f00;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Estilos Gerais --- */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.container-main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- Cabeçalho --- */
+.header {
+    margin-bottom: 40px;
+}
+
+.main-title {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #6c757d;
+    font-weight: 400;
+}
+
+/* --- Seção de Botões --- */
+.button-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.btn-status {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--primary-color);
+    border-radius: 50px; /* Botões arredondados */
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+    .btn-status:hover {
+        transform: translateY(-3px); /* Efeito de "levantar" */
+        box-shadow: var(--shadow-hover);
+        color: #fff; /* Garante que a cor do texto não mude no hover */
+    }
+
+    /* Cores específicas para cada botão */
+    .btn-status.success {
+        background-color: var(--success-color);
+    }
+
+    .btn-status.info {
+        background-color: var(--primary-color);
+    }
+
+    .btn-status.secondary {
+        background-color: var(--secondary-color);
+    }
+
+    .btn-status.warning {
+        background-color: var(--warning-color);
+    }
+
+    .btn-status.danger {
+        background-color: var(--danger-color);
+    }
+
+    .btn-status.dark {
+        background-color: var(--dark-color);
+    }
+
+    .btn-status.special {
+        background-color: var(--special-color);
+    }
+
+/* --- Seção de Imagem --- */
+.image-display {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.status-code-title {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 20px;
+}
+
+.dog-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 4px solid #e9ecef;
+}
+
+/* --- Animação de Aparição --- */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+}

@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "HTTP Dog Viewer";
+}
+
+<main class="container-main">
+    <header class="header text-center">
+        <h1 class="main-title">HTTP Dog Viewer</h1>
+        <p class="subtitle">Clique em um status para ver o cachorro correspondente. Uma forma divertida de aprender os códigos HTTP!</p>
+    </header>
+
+    <section class="button-section">
+        <div class="button-grid">
+            <a href="@Url.Action("GetImage", "Home", new { code = 200 })" class="btn-status success">200 OK</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 201 })" class="btn-status info">201 Created</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 204 })" class="btn-status secondary">204 No Content</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 400 })" class="btn-status warning">400 Bad Request</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 401 })" class="btn-status dark">401 Unauthorized</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 403 })" class="btn-status danger">403 Forbidden</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 404 })" class="btn-status danger">404 Not Found</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 418 })" class="btn-status special">418 I'm a teapot</a>
+            <a href="@Url.Action("GetImage", "Home", new { code = 500 })" class="btn-status danger">500 Server Error</a>
+        </div>
+    </section>
+
+    @if (ViewData["ImageUrl"] != null)
+    {
+        <section class="image-display fade-in">
+            <div class="text-center">
+                <h2 class="status-code-title">Status: @ViewData["StatusCode"]</h2>
+                <img src="@ViewData["ImageUrl"]" alt="HTTP Dog for status @ViewData["StatusCode"]" class="dog-image" />
+            </div>
+        </section>
+    }
+</main>
